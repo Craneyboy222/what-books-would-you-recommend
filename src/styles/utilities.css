@@ -1,0 +1,49 @@
+/* Utility styles */
+
+.text-center {
+  @apply text-center;
+}
+
+.flex-center {
+  @apply flex justify-center items-center;
+}
+
+.grid-cols-3 {
+  @apply grid grid-cols-3 gap-4;
+}
+
+.grid-cols-4 {
+  @apply grid grid-cols-4 gap-4;
+}
+
+.hidden {
+  @apply hidden;
+}
+
+.visible {
+  @apply visible;
+}
+
+.rounded-full {
+  @apply rounded-full;
+}
+
+.mt-2 {
+  @apply mt-2;
+}
+
+.mb-2 {
+  @apply mb-2;
+}
+
+.p-4 {
+  @apply p-4;
+}
+
+.bg-light {
+  @apply bg-gray-100;
+}
+
+.bg-dark {
+  @apply bg-gray-900;
+}

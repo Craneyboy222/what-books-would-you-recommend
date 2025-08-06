@@ -1,0 +1,152 @@
+{
+  "generationId": 1754448259123,
+  "timestamp": "2025-08-06T02:44:19.123Z",
+  "totalFiles": 314,
+  "systems": [
+    "Foundation",
+    "Database",
+    "Backend",
+    "Frontend",
+    "Security",
+    "Testing",
+    "DevOps",
+    "Performance",
+    "Frontend Pages",
+    "Frontend Components",
+    "Frontend Hooks",
+    "Frontend Store",
+    "Backend Routes",
+    "Backend Middleware",
+    "Backend Services",
+    "Backend Utils",
+    "Database Models",
+    "Foundation Utils",
+    "Foundation Constants"
+  ],
+  "qaResults": {
+    "DevOps": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 1
+    },
+    "Performance": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 4
+    },
+    "Foundation Constants": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 14
+    },
+    "Backend Middleware": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 7
+    },
+    "Database Models": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 8
+    },
+    "Security": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 3
+    },
+    "Backend": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 16
+    },
+    "Backend Utils": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 32
+    },
+    "Backend Routes": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 7
+    },
+    "Frontend": {
+      "success": true,
+      "errors": [],
+      "warnings": [
+        "No main index/App page found (but other frontend files exist)",
+        "No component files found (but other frontend files exist)"
+      ],
+      "fileCount": 4
+    },
+    "Foundation": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 6
+    },
+    "Foundation Utils": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 32
+    },
+    "Database": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 19
+    },
+    "Frontend Hooks": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 24
+    },
+    "Frontend Pages": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 22
+    },
+    "Testing": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 7
+    },
+    "Backend Services": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 15
+    },
+    "Frontend Store": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 22
+    },
+    "Frontend Components": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "fileCount": 65
+    }
+  },
+  "summary": {
+    "totalSystems": 19,
+    "systemsWithErrors": 0,
+    "systemsWithWarnings": 1,
+    "totalErrors": 0,
+    "totalWarnings": 1
+  }
+}

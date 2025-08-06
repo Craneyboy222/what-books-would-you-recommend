@@ -1,0 +1,43 @@
+/* Stylesheet */
+
+/* Base styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Header styles */
+header {
+    background-color: #0070f3;
+    padding: 10px 0;
+    text-align: center;
+    color: #fff;
+}
+
+/* Buttons */
+.button-primary {
+    background-color: #0070f3;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.button-primary:hover {
+    background-color: #005bb5;
+}
+
+/* Utility classes */
+.hidden {
+    display: none;
+}
+
+.visible {
+    display: block;
+}

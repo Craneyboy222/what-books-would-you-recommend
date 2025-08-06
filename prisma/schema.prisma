@@ -1,0 +1,62 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            Int     @id @default(autoincrement())
+  username      String  @unique
+  passwordHash  String
+  email         String  @unique
+  region        String
+  questions     Question[]
+  answers       Answer[]
+  comments      Comment[]
+  recommendations BookRecommendation[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Question {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  content   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  answers   Answer[]
+}
+
+model Answer {
+  id        Int      @id @default(autoincrement())
+  questionId Int
+  userId    Int
+  content   String
+  votes     Int      @default(0)
+  createdAt DateTime @default(now())
+  question  Question @relation(fields: [questionId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+  comments  Comment[]
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  answerId  Int
+  userId    Int
+  content   String
+  createdAt DateTime @default(now())
+  answer    Answer   @relation(fields: [answerId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model BookRecommendation {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  bookTitle String
+  author    String
+  genre     String
+  user      User     @relation(fields: [userId], references: [id])
+}

@@ -1,0 +1,46 @@
+version: '3.8'
+services:
+  web:
+    image: myapp/web
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 2
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    ports:
+      - '80:80'
+    networks:
+      - webnet
+    environment:
+      - NODE_ENV=production
+      - REDIS_HOST=redis
+
+  redis:
+    image: 'redis:alpine'
+    networks:
+      - webnet
+
+  cdn:
+    image: 'aws/cloudfront'
+    networks:
+      - webnet
+
+networks:
+  webnet:
+    driver: overlay
+
+volumes:
+  pgdata:
+    driver: local
+
+logging:
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'

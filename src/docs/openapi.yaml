@@ -1,0 +1,139 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  description: API documentation for the enterprise application
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: https://api.example.com
+    description: Production server
+  - url: https://staging-api.example.com
+    description: Staging server
+paths:
+  /api/questions:
+    get:
+      summary: Retrieves a list of questions
+      responses:
+        '200':
+          description: A JSON array of questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Question'
+    post:
+      summary: Submits a new question
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewQuestion'
+      responses:
+        '201':
+          description: Question created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Question'
+  /api/questions/{id}:
+    get:
+      summary: Retrieves a specific question and its answers
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the question
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Question and its answers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuestionDetails'
+  /api/answers:
+    post:
+      summary: Submits a new answer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewAnswer'
+      responses:
+        '201':
+          description: Answer created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Answer'
+components:
+  schemas:
+    Question:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        content:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    NewQuestion:
+      type: object
+      required:
+        - user_id
+        - content
+      properties:
+        user_id:
+          type: integer
+        content:
+          type: string
+    QuestionDetails:
+      type: object
+      properties:
+        question:
+          $ref: '#/components/schemas/Question'
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Answer'
+    Answer:
+      type: object
+      properties:
+        id:
+          type: integer
+        question_id:
+          type: integer
+        user_id:
+          type: integer
+        content:
+          type: string
+        votes:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+    NewAnswer:
+      type: object
+      required:
+        - question_id
+        - user_id
+        - content
+      properties:
+        question_id:
+          type: integer
+        user_id:
+          type: integer
+        content:
+          type: string
+security:
+  - bearerAuth: []
